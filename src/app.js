@@ -124,7 +124,6 @@
       var src = img.getAttribute("src") || "";
       var external = false;
       try { var u = new URL(src, location.href); external = (u.protocol === "http:" || u.protocol === "https:") && u.origin !== location.origin; } catch (e) { external = false; }
-      if (!external && !/^\/\//.test(src)) return;
       var chip = document.createElement("span");
       chip.className = "img-chip";
       chip.setAttribute("role", "img");
