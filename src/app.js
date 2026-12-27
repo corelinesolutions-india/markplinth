@@ -143,8 +143,11 @@
   }
   function setPreview(el, html) {
     if (!el) return;
-    el.innerHTML = html;
-    polishPreview(el);
+    var tpl = document.createElement("template");
+    tpl.innerHTML = html; // inert: images inside a template do not load
+    polishPreview(tpl.content);
+    el.textContent = "";
+    el.appendChild(tpl.content);
   }
 
   function renderPreview() {
