@@ -106,13 +106,54 @@
     return st;
   }
 
+
+  /* Preview-only polish: keep a single page <h1>, and never load external images in the preview. */
+  function polishPreview(root) {
+    if (!root) return;
+    root.querySelectorAll("h1, h2, h3, h4, h5, h6").forEach(function (h) {
+      var lvl = +h.tagName[1];
+      var p = document.createElement("p");
+      p.className = "md-h md-h" + lvl;
+      if (h.id) p.id = h.id;
+      p.setAttribute("role", "heading");
+      p.setAttribute("aria-level", String(lvl === 1 ? 2 : lvl));
+      while (h.firstChild) p.appendChild(h.firstChild);
+      h.replaceWith(p);
+    });
+    root.querySelectorAll("img").forEach(function (img) {
+      var src = img.getAttribute("src") || "";
+      var external = false;
+      try { var u = new URL(src, location.href); external = (u.protocol === "http:" || u.protocol === "https:") && u.origin !== location.origin; } catch (e) { external = false; }
+      if (!external && !/^\/\//.test(src)) return;
+      var chip = document.createElement("span");
+      chip.className = "img-chip";
+      chip.setAttribute("role", "img");
+      var alt = (img.getAttribute("alt") || "").trim();
+      chip.setAttribute("aria-label", "Image: " + (alt || "external image"));
+      var tag = document.createElement("span");
+      tag.className = "img-chip-tag";
+      tag.setAttribute("aria-hidden", "true");
+      tag.textContent = "IMG";
+      var txt = document.createElement("span");
+      txt.className = "img-chip-text";
+      txt.textContent = alt || "External image";
+      chip.appendChild(tag); chip.appendChild(txt);
+      img.replaceWith(chip);
+    });
+  }
+  function setPreview(el, html) {
+    if (!el) return;
+    el.innerHTML = html;
+    polishPreview(el);
+  }
+
   function renderPreview() {
     if (!preview || !source) return;
     var md = source.value;
     if (page === "html2md") {
-      preview.innerHTML = E.render(E.htmlToMarkdown(md)).html;
+      setPreview(preview, E.render(E.htmlToMarkdown(md)).html);
     } else {
-      preview.innerHTML = E.render(md).html;
+      setPreview(preview, E.render(md).html);
     }
   }
 
@@ -122,13 +163,13 @@
     if (page === "md2html") {
       var html = E.render(source.value).html.trim();
       if (output) output.value = html ? html + "\n" : "";
-      if (preview) preview.innerHTML = html;
+      setPreview(preview, html);
     } else if (page === "html2md") {
       if (output) output.value = source.value.trim() ? E.htmlToMarkdown(source.value) : "";
       renderPreview();
     } else if (page === "formatter") {
       if (output) output.value = E.formatMarkdown(source.value);
-      if (preview) preview.innerHTML = E.render(output.value).html;
+      setPreview(preview, E.render(output.value).html);
     } else if (page === "plain") {
       if (output) output.value = E.toPlainText(source.value);
     } else if (page === "toc") {
@@ -247,21 +288,19 @@
   function renderBuilder() {
     var host = $("builder");
     if (!host) return;
-    var t = document.createElement("table");
-    t.className = "builder";
-    var thead = document.createElement("thead");
-    var ar = document.createElement("tr");
-    var corner = document.createElement("th");
-    corner.scope = "col";
-    corner.innerHTML = '<span class="sr-only">Row tools</span>';
-    ar.appendChild(corner);
+    var bar = document.createElement("div");
+    bar.className = "align-toolbar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Column alignment");
     aligns.forEach(function (a, c) {
-      var th = document.createElement("th");
-      th.scope = "col";
       var g = document.createElement("div");
       g.className = "align-group";
       g.setAttribute("role", "group");
       g.setAttribute("aria-label", "Alignment for column " + (c + 1));
+      var lab = document.createElement("span");
+      lab.className = "align-label";
+      lab.textContent = "Col " + (c + 1);
+      g.appendChild(lab);
       [["left", "Left"], ["center", "Center"], ["right", "Right"]].forEach(function (p) {
         var b = document.createElement("button");
         b.type = "button";
@@ -273,14 +312,17 @@
         b.setAttribute("aria-label", p[1] + " align column " + (c + 1));
         g.appendChild(b);
       });
-      th.appendChild(g);
-      ar.appendChild(th);
+      var dc = document.createElement("button");
+      dc.type = "button";
+      dc.className = "pill align-del";
+      dc.dataset.delcol = c;
+      dc.textContent = "−";
+      dc.setAttribute("aria-label", "Remove column " + (c + 1));
+      g.appendChild(dc);
+      bar.appendChild(g);
     });
-    var delColHead = document.createElement("th");
-    delColHead.innerHTML = '<span class="sr-only">Column tools</span>';
-    ar.appendChild(delColHead);
-    thead.appendChild(ar);
-    t.appendChild(thead);
+    var t = document.createElement("table");
+    t.className = "builder";
     var tb = document.createElement("tbody");
     grid.forEach(function (row, r) {
       var tr = document.createElement("tr");
@@ -308,29 +350,11 @@
         cell.appendChild(inp);
         tr.appendChild(cell);
       });
-      tr.appendChild(document.createElement("td"));
       tb.appendChild(tr);
     });
     t.appendChild(tb);
-    var tf = document.createElement("tfoot");
-    var fr = document.createElement("tr");
-    fr.appendChild(document.createElement("td"));
-    aligns.forEach(function (a, c) {
-      var td = document.createElement("td");
-      td.className = "row-tools";
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "pill";
-      b.dataset.delcol = c;
-      b.textContent = "\u2212 Col";
-      b.setAttribute("aria-label", "Remove column " + (c + 1));
-      td.appendChild(b);
-      fr.appendChild(td);
-    });
-    fr.appendChild(document.createElement("td"));
-    tf.appendChild(fr);
-    t.appendChild(tf);
     host.textContent = "";
+    host.appendChild(bar);
     host.appendChild(t);
     updateTableOut();
   }
@@ -339,7 +363,7 @@
     var ta = $("table-md");
     if (ta) ta.value = md;
     var pv = $("table-preview");
-    if (pv) pv.innerHTML = E.render(md).html;
+    setPreview(pv, E.render(md).html);
     var info = $("table-size");
     if (info) info.textContent = (grid.length - 1) + " body rows \u00d7 " + grid[0].length + " columns";
     updateStats();
