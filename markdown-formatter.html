@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Markdown Formatter and Linter — Tidy GFM | Markplinth</title>
+  <meta name="description" content="Format Markdown automatically: normalize heading spacing, unify bullet markers, collapse extra blank lines, trim trailing spaces, and pad pipe tables." />
+  <link rel="canonical" href="https://markplinth.vercel.app/markdown-formatter" />
+  <meta name="google-site-verification" content="tOJptyvaE9GlFDanRX7YAf15_Y9Ti-y9KfUM5iKymT0" />
+  <meta name="theme-color" content="#13111C" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Markplinth" />
+  <meta property="og:title" content="Markdown Formatter and Linter — Tidy GFM | Markplinth" />
+  <meta property="og:description" content="Format Markdown automatically: normalize heading spacing, unify bullet markers, collapse extra blank lines, trim trailing spaces, and pad pipe tables." />
+  <meta property="og:url" content="https://markplinth.vercel.app/markdown-formatter" />
+  <meta property="og:image" content="https://markplinth.vercel.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Markdown Formatter and Linter — Tidy GFM | Markplinth" />
+  <meta name="twitter:description" content="Format Markdown automatically: normalize heading spacing, unify bullet markers, collapse extra blank lines, trim trailing spaces, and pad pipe tables." />
+  <meta name="twitter:image" content="https://markplinth.vercel.app/og.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/urbanist-latin-800-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/lato-latin-400-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markdown Formatter and Linter — Tidy GFM | Markplinth","url":"https://markplinth.vercel.app/markdown-formatter","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"Format Markdown automatically: normalize heading spacing, unify bullet markers, collapse extra blank lines, trim trailing spaces, and pad pipe tables.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Markplinth upload my Markdown?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing, preview, conversion, and export all happen in your browser. Your document text is never sent to a server."}},{"@type":"Question","name":"Will formatting change my code samples?","acceptedAnswer":{"@type":"Answer","text":"No. Lines inside fenced code blocks are copied through unchanged."}}]}</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body data-page="formatter">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#A78BFA"/><rect x="7" y="8" width="18" height="3" rx="1.5" fill="#13111C"/><rect x="7" y="14.5" width="13" height="3" rx="1.5" fill="#13111C"/><rect x="7" y="21" width="16" height="3" rx="1.5" fill="#13111C"/><rect x="7" y="8" width="2.5" height="16" fill="#FBBF24"/></svg><span>Markplinth</span></a>
+    <nav class="desktop-nav" aria-label="Primary"><a href="/">Editor</a><a href="/markdown-to-html">MD to HTML</a><a href="/html-to-markdown">HTML to MD</a><a href="/markdown-table-generator">Table Builder</a><a href="/github-readme-generator">README Studio</a><a href="/markdown-toc-generator">TOC</a></nav>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+  </div>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="All pages"><div class="mobile-drawer-grid"><a href="/">Online Markdown Editor</a><a href="/markdown-to-html">Markdown to HTML</a><a href="/html-to-markdown">HTML to Markdown</a><a href="/markdown-table-generator">Markdown Table Generator</a><a href="/github-readme-generator">GitHub README Generator</a><a href="/markdown-toc-generator">Markdown TOC Generator</a><a href="/markdown-cheat-sheet">Markdown Cheat Sheet</a><a href="/markdown-formatter" aria-current="page">Markdown Formatter</a><a href="/changelog-markdown">Changelog Markdown Builder</a><a href="/markdown-to-plain-text">Markdown to Plain Text</a><a href="/about">About Markplinth</a><a href="/privacy">Privacy Policy</a></div></nav>
+</header>
+<main id="main-content"><div class="container">
+<div class="intro"><h1>Markdown Formatter</h1><p class="lede">Paste messy Markdown and get consistently spaced, tidy GitHub Flavored Markdown.</p></div>
+<div class="action-bar"><button type="button" class="btn btn-primary" id="btn-primary" data-action="copy-md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy Markdown</button><button type="button" class="btn" id="btn-dl-md"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download .md</button><button type="button" class="btn" id="btn-copy-html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy HTML</button><button type="button" class="btn" id="btn-sample"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>Sample</button><button type="button" class="btn btn-gold" id="btn-png"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>Outline PNG</button><button type="button" class="btn" id="btn-share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg>Share Link</button></div>
+<div class="notice" id="hash-notice" role="status"></div>
+<section class="plinth" id="plinth" data-view="split" aria-label="Markdown formatter"><div class="stats-strip" aria-live="polite"><span class="stat"><strong id="st-words">0</strong> words</span><span class="stat stat-gold"><strong id="st-headings">0</strong> headings</span><span class="stat"><strong id="st-tables">0</strong> tables</span><span class="stat"><strong id="st-code">0</strong> code blocks</span><span class="stat"><strong id="st-links">0</strong> links</span><span class="stat"><strong id="st-read">0 min</strong> read</span></div><div class="panes"><div class="pane pane-source"><div class="pane-head"><label class="pane-title" for="source">Markdown input</label><span class="pane-note">Stays in your browser</span></div><div class="src-wrap"><pre class="gutter" id="gutter" aria-hidden="true">1</pre><textarea class="editor" id="source" spellcheck="false" autocomplete="off" autocapitalize="off">#Release Notes
+
+Some text with trailing spaces   
+
+
+
+* first item
+* second item
+  * nested item
++ third item
+
+##Details##
+
+|Name|Status|
+|-|-:|
+|Build|Passing|
+|Docs|Draft|
+
+&gt;quoted
+</textarea></div></div><div class="pane pane-preview"><div class="pane-head"><label class="pane-title" for="output">Formatted Markdown</label><span class="pane-note">Normalized</span></div><textarea class="editor editor-out" id="output" spellcheck="false" readonly aria-label="Formatted Markdown"></textarea></div></div></section><section class="sub-panel" aria-label="Preview of formatted Markdown"><div class="sub-head"><h2 class="sub-title">Preview of formatted Markdown</h2></div><div class="preview md preview-short" id="preview"></div></section>
+<ul class="trust"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Runs in your browser</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Documents never uploaded</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Sanitized preview</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Free, no sign-up</li></ul><div class="prose"><h2>What the formatter changes</h2><p>The formatter adds a space after heading markers, surrounds headings, tables, and code fences with blank lines, converts asterisk and plus bullets to hyphens, normalizes nested list indentation to four spaces, collapses runs of blank lines, removes trailing spaces while keeping two-space line breaks, and pads pipe table columns so they line up.</p><p>Content inside fenced code blocks is left exactly as written.</p></div><h2>Questions</h2><div class="faq prose"><details><summary>Does Markplinth upload my Markdown?</summary><p>No. Parsing, preview, conversion, and export all happen in your browser. Your document text is never sent to a server.</p></details><details><summary>Will formatting change my code samples?</summary><p>No. Lines inside fenced code blocks are copied through unchanged.</p></details></div>
+</div></main>
+<footer class="site-footer"><div class="container footer-inner"><div>Markplinth · Markdown tools that run entirely in your browser · Your documents are never uploaded</div><nav class="footer-links" aria-label="Footer"><a href="/">Editor</a><a href="/markdown-cheat-sheet">Cheat Sheet</a><a href="/markdown-formatter">Formatter</a><a href="/about">About</a><a href="/privacy">Privacy</a></nav></div></footer>
+<script src="/src/md-engine.js" defer></script>
+<script src="/src/app.js" defer></script>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

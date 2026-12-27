@@ -1,0 +1,14 @@
+{
+  "name": "Markplinth — Online Markdown Editor",
+  "short_name": "Markplinth",
+  "description": "100% browser-side Markdown editor, live sanitized GFM preview, Markdown and HTML converters, table builder, README studio, and TOC generator.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#13111C",
+  "theme_color": "#13111C",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
